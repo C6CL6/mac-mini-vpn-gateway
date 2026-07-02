@@ -1,0 +1,12 @@
+# Local machine settings
+config.env
+
+# Runtime state and generated firewall rules
+gateway.state
+pf/*.rules
+logs/*.log
+logs/*.out
+logs/*.err
+
+# macOS metadata
+.DS_Store
