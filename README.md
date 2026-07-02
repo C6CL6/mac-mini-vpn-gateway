@@ -1,12 +1,12 @@
-# Mac Mini Anycast Gateway
+# Mac Mini VPN Gateway
 
-Use a Mac mini as a manual LAN gateway so selected home devices can share the Mac's Anycast VPN connection.
+Use a Mac mini as a manual LAN gateway so selected home devices can share the Mac's VPN connection.
 
 This project was built for a macOS home network where:
 
 - The Mac mini is wired to the LAN.
 - Selected clients set their router/gateway to the Mac mini LAN IP.
-- The Mac routes IPv4 traffic through the active Anycast `utun` VPN interface.
+- The Mac routes IPv4 traffic through the active VPN `utun` interface.
 - `pf` performs NAT and TCP MSS clamping for video stability over the VPN tunnel.
 
 ## What It Does
@@ -23,14 +23,14 @@ This project was built for a macOS home network where:
 
 ```text
 Apple TV / phone / laptop
-  gateway: 192.168.2.66
-        |
+ gateway: 192.168.2.66
+    |
 Home LAN 192.168.2.0/24
-        |
+    |
 Mac mini en0 192.168.2.66
-        |
-Anycast VPN utun*
-        |
+    |
+VPN utun*
+    |
 Internet
 ```
 
@@ -39,7 +39,7 @@ Internet
 Clone or copy this project to:
 
 ```bash
-/Volumes/长城/codex练习/mac-mini-anycast-gateway
+/Volumes/长城/codex练习/mac-mini-vpn-gateway
 ```
 
 Create the local config:
@@ -53,19 +53,19 @@ Edit `config.env` if your LAN interface, gateway IP, or LAN CIDR differs.
 Start once:
 
 ```bash
-sudo /bin/sh "/Volumes/长城/codex练习/mac-mini-anycast-gateway/bin/start.sh"
+sudo /bin/sh "/Volumes/长城/codex练习/mac-mini-vpn-gateway/bin/start.sh"
 ```
 
 Install automatic startup:
 
 ```bash
-sudo /bin/sh "/Volumes/长城/codex练习/mac-mini-anycast-gateway/bin/install-launchd.sh"
+sudo /bin/sh "/Volumes/长城/codex练习/mac-mini-vpn-gateway/bin/install-launchd.sh"
 ```
 
 Check status:
 
 ```bash
-sudo /bin/sh "/Volumes/长城/codex练习/mac-mini-anycast-gateway/bin/status.sh"
+sudo /bin/sh "/Volumes/长城/codex练习/mac-mini-vpn-gateway/bin/status.sh"
 ```
 
 ## Client Settings
@@ -86,19 +86,19 @@ For best stability, disable IPv6 on the home router if clients can otherwise byp
 Stop the gateway for the current boot:
 
 ```bash
-sudo /bin/sh "/Volumes/长城/codex练习/mac-mini-anycast-gateway/bin/stop.sh"
+sudo /bin/sh "/Volumes/长城/codex练习/mac-mini-vpn-gateway/bin/stop.sh"
 ```
 
 Remove the launchd service and stop the gateway:
 
 ```bash
-sudo /bin/sh "/Volumes/长城/codex练习/mac-mini-anycast-gateway/bin/uninstall-launchd.sh"
+sudo /bin/sh "/Volumes/长城/codex练习/mac-mini-vpn-gateway/bin/uninstall-launchd.sh"
 ```
 
 ## Notes
 
 - This is intended only for trusted home devices.
-- The Mac's Anycast VPN must be connected before clients use the Mac as gateway.
+- The Mac's VPN must be connected before clients use the Mac as gateway.
 - Keep the Mac mini on wired Ethernet for gateway use.
 - Avoid running wired and Wi-Fi interfaces on the same LAN as active gateway paths if routing behavior becomes unstable.
 - Runtime files under `logs/`, generated `pf/*.rules`, and local `config.env` are intentionally ignored.

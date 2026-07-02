@@ -3,19 +3,19 @@
 <plist version="1.0">
 <dict>
   <key>Label</key>
-  <string>com.a-tube.anycast-gateway</string>
+  <string>com.a-tube.vpn-gateway</string>
   <key>ProgramArguments</key>
   <array>
     <string>/bin/sh</string>
-    <string>/Volumes/长城/codex练习/mac-mini-anycast-gateway/bin/watch.sh</string>
+    <string>/Volumes/长城/codex练习/mac-mini-vpn-gateway/bin/watch.sh</string>
   </array>
   <key>RunAtLoad</key>
   <true/>
   <key>KeepAlive</key>
   <true/>
   <key>StandardOutPath</key>
-  <string>/Volumes/长城/codex练习/mac-mini-anycast-gateway/logs/launchd.out.log</string>
+  <string>/Volumes/长城/codex练习/mac-mini-vpn-gateway/logs/launchd.out.log</string>
   <key>StandardErrorPath</key>
-  <string>/Volumes/长城/codex练习/mac-mini-anycast-gateway/logs/launchd.err.log</string>
+  <string>/Volumes/长城/codex练习/mac-mini-vpn-gateway/logs/launchd.err.log</string>
 </dict>
 </plist>

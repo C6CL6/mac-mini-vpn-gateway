@@ -16,7 +16,7 @@ fi
 mkdir -p "$(dirname "$LOG_FILE")"
 
 {
-  log "Stopping Anycast VPN gateway"
+  log "Stopping VPN gateway"
   pfctl -a "$PF_ANCHOR" -F all >/dev/null 2>&1 || true
 
   if [ -f "$STATE_FILE" ]; then

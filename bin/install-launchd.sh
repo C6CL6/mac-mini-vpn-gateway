@@ -2,9 +2,9 @@
 set -eu
 
 BASE_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-PLIST_SRC="$BASE_DIR/com.a-tube.anycast-gateway.plist"
-PLIST_DST="/Library/LaunchDaemons/com.a-tube.anycast-gateway.plist"
-LABEL="com.a-tube.anycast-gateway"
+PLIST_SRC="$BASE_DIR/com.a-tube.vpn-gateway.plist"
+PLIST_DST="/Library/LaunchDaemons/com.a-tube.vpn-gateway.plist"
+LABEL="com.a-tube.vpn-gateway"
 
 if [ "$(id -u)" -ne 0 ]; then
   echo "Please run as root: sudo $0" >&2
