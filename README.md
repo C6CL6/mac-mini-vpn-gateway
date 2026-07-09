@@ -17,6 +17,8 @@ This project was built for a macOS home network where:
 - Loads a scoped `pf` anchor with:
   - TCP MSS clamping, default `1340`.
   - NAT from the home LAN CIDR to the active VPN interface.
+  - Optional client blocking through `blocked_clients.txt`.
+- The watcher refreshes gateway rules and caches recent `pf` state to `routed_clients.state`.
 - Provides start, stop, status, launchd install, and launchd uninstall scripts.
 
 ## Default Topology
@@ -36,36 +38,43 @@ Internet
 
 ## Install
 
-Clone or copy this project to:
+Clone or copy this project, then install the runtime service:
 
 ```bash
-/Volumes/长城/codex练习/mac-mini-vpn-gateway
+git clone https://github.com/C6CL6/mac-mini-vpn-gateway.git
+cd mac-mini-vpn-gateway
+sudo /bin/sh bin/install-launchd.sh
 ```
 
-Create the local config:
+The installer copies scripts and templates to:
+
+```text
+/Library/Application Support/Mac Mini VPN Gateway/runtime
+```
+
+Edit the runtime config if your LAN interface, gateway IP, or LAN CIDR differs:
 
 ```bash
-cp config.env.example config.env
+sudo nano "/Library/Application Support/Mac Mini VPN Gateway/runtime/config.env"
+sudo /bin/sh "/Library/Application Support/Mac Mini VPN Gateway/runtime/bin/start.sh"
 ```
-
-Edit `config.env` if your LAN interface, gateway IP, or LAN CIDR differs.
 
 Start once:
 
 ```bash
-sudo /bin/sh "/Volumes/长城/codex练习/mac-mini-vpn-gateway/bin/start.sh"
+sudo /bin/sh "/Library/Application Support/Mac Mini VPN Gateway/runtime/bin/start.sh"
 ```
 
 Install automatic startup:
 
 ```bash
-sudo /bin/sh "/Volumes/长城/codex练习/mac-mini-vpn-gateway/bin/install-launchd.sh"
+sudo /bin/sh "/Library/Application Support/Mac Mini VPN Gateway/runtime/bin/install-launchd.sh"
 ```
 
 Check status:
 
 ```bash
-sudo /bin/sh "/Volumes/长城/codex练习/mac-mini-vpn-gateway/bin/status.sh"
+sudo /bin/sh "/Library/Application Support/Mac Mini VPN Gateway/runtime/bin/status.sh"
 ```
 
 ## Client Settings
@@ -86,13 +95,13 @@ For best stability, disable IPv6 on the home router if clients can otherwise byp
 Stop the gateway for the current boot:
 
 ```bash
-sudo /bin/sh "/Volumes/长城/codex练习/mac-mini-vpn-gateway/bin/stop.sh"
+sudo /bin/sh "/Library/Application Support/Mac Mini VPN Gateway/runtime/bin/stop.sh"
 ```
 
 Remove the launchd service and stop the gateway:
 
 ```bash
-sudo /bin/sh "/Volumes/长城/codex练习/mac-mini-vpn-gateway/bin/uninstall-launchd.sh"
+sudo /bin/sh "/Library/Application Support/Mac Mini VPN Gateway/runtime/bin/uninstall-launchd.sh"
 ```
 
 ## Notes

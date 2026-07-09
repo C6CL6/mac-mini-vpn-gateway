@@ -7,15 +7,15 @@
   <key>ProgramArguments</key>
   <array>
     <string>/bin/sh</string>
-    <string>/Volumes/长城/codex练习/mac-mini-vpn-gateway/bin/watch.sh</string>
+    <string>/Library/Application Support/Mac Mini VPN Gateway/runtime/bin/watch.sh</string>
   </array>
   <key>RunAtLoad</key>
   <true/>
   <key>KeepAlive</key>
   <true/>
   <key>StandardOutPath</key>
-  <string>/Volumes/长城/codex练习/mac-mini-vpn-gateway/logs/launchd.out.log</string>
+  <string>/Library/Application Support/Mac Mini VPN Gateway/runtime/logs/launchd.out.log</string>
   <key>StandardErrorPath</key>
-  <string>/Volumes/长城/codex练习/mac-mini-vpn-gateway/logs/launchd.err.log</string>
+  <string>/Library/Application Support/Mac Mini VPN Gateway/runtime/logs/launchd.err.log</string>
 </dict>
 </plist>

@@ -3,6 +3,8 @@ config.env
 
 # Runtime state and generated firewall rules
 gateway.state
+routed_clients.state
+blocked_clients.txt
 pf/*.rules
 logs/*.log
 logs/*.out
